@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const pageTitle = "Home Page";
+---
+
+<BaseLayout pageTitle={pageTitle}>
+
+	<h2>Welcome to Week 8 of Web Frameworks</h2>
+	<p style="color:green;"> This paragraph is green </p>
+	<p style="color:red;">This paragraph is red</p>
+	
+	<ul>
+		<li>My favourite colour is...</li>
+		<li>My favourite movie is...</li>
+		<li>A website I visit often is <a href="https://theverge.com">The Verge</a></li>
+	</ul>
+
+	<h2>Here is a picture I found on the internet</h2>
+	<p>I'm loading this locally by placing it in my public folder.</p>
+	<img src="/sky.jpg" width="250px" alt="Sky" />
+
+</BaseLayout>

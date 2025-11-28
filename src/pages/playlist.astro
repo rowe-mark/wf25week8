@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const pageTitle = "Playlist";
+---
+<BaseLayout pageTitle={pageTitle}>
+
+    <div>
+        <!-- Heading for the song titles list -->
+        <h2>Song Titles</h2>
+      
+
+
+        <!-- Unordered list to display the songs -->
+        <ul id="song-list">
+          <li>Lose Yourself</li>
+          <li>Bohemian Rhapsody</li>
+          <li>Like a Rolling Stone</li>
+          <li>Smells like Teen Spirit</li>
+        </ul>
+      
+
+
+
+        <!-- Input box where users can type the name of a new song -->
+        <input type="text" id="new-song" placeholder="Enter a new song" />
+      
+        <!-- Button to add the new song to the list -->
+        <button id="add-song-button">Add Song</button>
+      
+        <!-- Button to shuffle the order of the songs -->
+        <button id="shuffle-button">Shuffle Songs</button>
+      </div>
+      
+    
+    
+    
+      <script>
+        // Initial array of songs
+        const songs = ['Lose Yourself', 'Bohemian Rhapsody', 'Like a Rolling Stone', 'Smells like Teen Spirit'];
+      
+        // Function to update the displayed song list
+        function updateSongList() {
+          // Get the <ul> element where the songs are displayed
+          const songList = document.getElementById('song-list');
+      
+          // Replace its content with the updated array of songs
+          // Each song becomes a new <li> element
+          songList.innerHTML = songs.map(song => `<li>${song}</li>`).join('');
+        }
+      
+    
+        // Add functionality for the "Add Song" button
+        document.getElementById('add-song-button').addEventListener('click', () => {
+        // Get the value entered in the input box and trim extra spaces
+        const newSong = document.getElementById('new-song').value.trim();
+      
+    
+    
+          // Check if the input is not empty
+          if (newSong) {
+    
+            // Add the new song to the `songs` array
+            songs.push(newSong);
+      
+            // Update the displayed list of songs
+            updateSongList();
+      
+            // Clear the input box for the next entry
+            document.getElementById('new-song').value = '';
+          }
+        });
+      
+    
+    
+        // Add functionality for the "Shuffle Songs" button
+        document.getElementById('shuffle-button').addEventListener('click', () => {
+          // Shuffle the `songs` array randomly using `sort` and `Math.random`
+          songs.sort(() => Math.random() - 0.5);
+      
+          // Update the displayed list of songs to reflect the new order
+          updateSongList();
+        });
+      </script>
+
+</BaseLayout>
+
